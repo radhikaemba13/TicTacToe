@@ -1,0 +1,65 @@
+package org.example;
+
+/**
+ * TicTacToe
+ * UC9 checks whether a player has won by examining
+ * rows, columns, and diagonals.
+ */
+public class Tictactoe10 {
+
+    static char[][] board = new char[3][3];
+
+    /**
+     * Entry point of the program.
+     * Tests the win-check logic.
+     */
+    public static void main(String[] args) {
+
+        // Sample board setup (for testing)
+        board[0][0] = 'X';
+        board[0][1] = 'X';
+        board[0][2] = 'X';
+
+        System.out.println(hasWon('X')); // true
+    }
+
+    /**
+     * Checks all possible winning patterns
+     */
+    static boolean hasWon(char symbol) {
+
+        // Check rows
+        for (int i = 0; i < 3; i++) {
+            if (board[i][0] == symbol &&
+                    board[i][1] == symbol &&
+                    board[i][2] == symbol) {
+                return true;
+            }
+        }
+
+        // Check columns
+        for (int j = 0; j < 3; j++) {
+            if (board[0][j] == symbol &&
+                    board[1][j] == symbol &&
+                    board[2][j] == symbol) {
+                return true;
+            }
+        }
+
+        // Check main diagonal
+        if (board[0][0] == symbol &&
+                board[1][1] == symbol &&
+                board[2][2] == symbol) {
+            return true;
+        }
+
+        // Check opposite diagonal
+        if (board[0][2] == symbol &&
+                board[1][1] == symbol &&
+                board[2][0] == symbol) {
+            return true;
+        }
+
+        return false;
+    }
+}
